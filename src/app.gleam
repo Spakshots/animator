@@ -23,7 +23,7 @@ import shape.{type Path}
 
 /// Your app's public address, once you've deployed it in Problem 13, such as
 /// "https://your-username.github.io/animator/".
-pub const public_url = ""
+pub const public_url = "https://spakshots.github.io/animator/"
 
 /// Set to True if you would like your app's URL included in the course gallery.
 pub const include_app_in_gallery = False
@@ -148,7 +148,10 @@ fn default_stroke_for_theme(theme: String) -> String {
   }
 }
 
-fn to_canvas_paths(paths: List(Path), theme: String) -> List(render.CanvasPath) {
+fn to_canvas_paths(
+  paths: List(Path),
+  theme: String,
+) -> List(render.CanvasPath) {
   let color = default_stroke_for_theme(theme)
   list.map(paths, render.to_canvas_path(_, color))
 }
@@ -471,9 +474,15 @@ fn view_controls(model: Model) -> Element(Msg) {
           attr.value("0"),
           event.on_input(SeekTime),
         ]),
-        html.span([attr.id("timeline-readout"), attr.class("control-value timeline-readout")], [
-          html.text("0.0s / 0.0s"),
-        ]),
+        html.span(
+          [
+            attr.id("timeline-readout"),
+            attr.class("control-value timeline-readout"),
+          ],
+          [
+            html.text("0.0s / 0.0s"),
+          ],
+        ),
       ]),
     ]),
     html.div([attr.class("controls-row")], [
