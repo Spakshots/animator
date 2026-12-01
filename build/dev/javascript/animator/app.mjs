@@ -201,17 +201,17 @@ const new_drawing_code = "fn draw(shape_slider: Int) -> List(Path) {\n  []\n}\n"
  * Your app's public address, once you've deployed it in Problem 13, such as
  * "https://your-username.github.io/animator/".
  */
-export const public_url = "";
+export const public_url = "https://spakshots.github.io/animator/";
 
 /**
  * Set to True if you would like your app's URL included in the course gallery.
  */
-export const include_app_in_gallery = false;
+export const include_app_in_gallery = true;
 
 /**
  * A link to your video from Problem 14, which anyone with the link can watch.
  */
-export const video_url = "";
+export const video_url = "https://drive.google.com/file/d/1YZPhdi28tLMu5on2iJTHDBGEjfV9qIKq/view?usp=sharing";
 
 /**
  * Set to True if you would like your video included in the course gallery.
@@ -1151,15 +1151,15 @@ export function main() {
       "let_assert",
       FILEPATH,
       "app",
-      581,
+      590,
       "main",
       "Pattern match failed, no pattern matched the value.",
       {
         value: $,
-        start: 17815,
-        end: 17864,
-        pattern_start: 17826,
-        pattern_end: 17831
+        start: 18012,
+        end: 18061,
+        pattern_start: 18023,
+        pattern_end: 18028
       }
     )
   }
