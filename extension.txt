@@ -1,0 +1,21 @@
+This extension transforms Animator into a full Vector & Generative Art Studio across the language, renderer, and interactive UI while preserving full backward compatibility with Point, Line, and Path.
+
+1. Rich Geometric Shapes & Curves:
+In addition to Line, the draw mini-language now supports five new Shape constructors:
+- Circle(center, radius): draws a smooth circle centered at `center`.
+- Arc(center, radius, start_angle, end_angle): draws a circular arc between two angles in degrees, supporting both clockwise and counter-clockwise sweeps.
+- Bezier(p0, p1, p2, p3): draws a cubic Bezier curve from p0 to p3 with control points p1 and p2.
+- Polyline(points): draws an open multi-segment path through a List(Point).
+- Polygon(points): draws a closed polygon through a List(Point), automatically connecting the last point back to the first.
+
+2. Procedural Color, Glow, and Fill System:
+Instead of every path sharing a single default stroke color, programs can construct dynamic colors using integer arithmetic with Rgb(r, g, b) and Hsl(h, s, l) and apply them to any Shape (including Line and nested shapes) with three composable style wrappers:
+- Colored(shape, color): strokes any shape in the specified RGB or HSL color.
+- Glowing(shape, color, blur): renders any shape with a custom color and a luminous neon shadow glow.
+- Filled(shape, color): fills the shape's interior smoothly with a translucent tint as it reveals while stroking its outline.
+
+3. Trigonometry, Math, and List Built-ins:
+To make curves, rotations, and procedural patterns easy to express with integer coordinates, the mini-language adds sin(deg, scale), cos(deg, scale), sqrt(n), clamp(val, min, max), min(a, b), max(a, b), list.range(start, stop), and list.reverse(list), all documented in the collapsible Built-ins reference panel.
+
+4. Interactive Studio Controls & Export:
+The canvas workspace adds a Play/Pause toggle, a Loop mode toggle, a live Timeline Scrubber with exact time readout for scrubbing to any moment in the animation, a toggleable Coordinate Grid overlay with origin axes, a Background Theme switcher (Dark, Blueprint, Paper), and one-click Export PNG and Export SVG buttons so users can save their animated frames or scalable vector artwork. New built-in showcase examples (neon_mandala, bezier_aurora, and spirograph) demonstrate these capabilities alongside the original four examples.
